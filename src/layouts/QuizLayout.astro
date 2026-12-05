@@ -1,0 +1,67 @@
+---
+interface Props {
+  title: string;
+  heading: string;
+  subtitle: string;
+  footerText: string;
+}
+
+const { title, heading, subtitle, footerText } = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{title}</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    .correct-input {
+      border-color: #10B981 !important;
+      background-color: #ECFDF5 !important;
+      color: #065F46 !important;
+    }
+    .incorrect-input {
+      border-color: #EF4444 !important;
+      background-color: #FEF2F2 !important;
+      color: #991B1B !important;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col justify-between">
+  <header class="bg-indigo-600 text-white shadow-md">
+    <div class="max-w-4xl mx-auto px-4 py-6 flex flex-col md:flex-row justify-between items-center gap-4">
+      <div>
+        <h1 class="text-2xl font-bold flex items-center gap-2">
+          <i class="fa-solid fa-graduation-cap"></i>
+          {heading}
+        </h1>
+        <p class="text-indigo-100 text-sm mt-1">{subtitle}</p>
+      </div>
+      <div class="flex items-center gap-3 bg-indigo-700/60 px-4 py-2 rounded-xl backdrop-blur-sm border border-indigo-500/30">
+        <i class="fa-solid fa-trophy text-amber-300 text-xl"></i>
+        <div class="text-right">
+          <div class="text-xs text-indigo-200">Current Score</div>
+          <div class="text-lg font-bold leading-tight" id="score-display">0 / 0</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-4 py-8 w-full flex-grow">
+    <slot />
+  </main>
+
+  <footer class="bg-white border-t border-slate-200 text-center py-4 text-xs text-slate-500">
+    {footerText}
+  </footer>
+</body>
+</html>
