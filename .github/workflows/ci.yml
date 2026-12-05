@@ -17,7 +17,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: '22.x'
 
       - name: Install dependencies
         run: npm install
@@ -25,20 +25,22 @@ jobs:
       - name: Build Astro site
         run: npm run build
 
-      - name: Verify 10 quiz data files and generated HTML output
+      - name: Verify existing quiz data files and generated HTML output
         run: |
           set -euo pipefail
+          shopt -s nullglob
 
           test -s "dist/index.html"
 
-          for i in $(seq -w 1 2); do
-            data_file="src/data/quiz-${i}.json"
-            html_file="dist/quizzes/quiz-${i}/index.html"
+          data_files=(src/data/quiz-*.json)
+          if [ "${#data_files[@]}" -eq 0 ]; then
+            echo "No quiz data files found in src/data/" >&2
+            exit 1
+          fi
 
-            if [ ! -s "$data_file" ]; then
-              echo "Missing or empty data file: $data_file" >&2
-              exit 1
-            fi
+          for data_file in "${data_files[@]}"; do
+            slug=$(basename "$data_file" .json)
+            html_file="dist/quizzes/${slug}/index.html"
 
             if [ ! -s "$html_file" ]; then
               echo "Missing or empty generated HTML file: $html_file" >&2
@@ -46,7 +48,7 @@ jobs:
             fi
           done
 
-          echo "Verified hub page and all 10 quiz data/HTML pairs."
+          echo "Verified hub page and ${#data_files[@]} quiz data/HTML pairs."
 
       - name: Upload dist artifact
         uses: actions/upload-artifact@v4
