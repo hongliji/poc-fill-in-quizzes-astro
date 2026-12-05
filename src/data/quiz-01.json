@@ -1,0 +1,73 @@
+{
+  "slug": "quiz-01",
+  "title": "High School Vocabulary Practice — Set 01",
+  "heading": "High School Vocabulary Quiz (Set 01)",
+  "subtitle": "Master key academic vocabulary with first & last letter clues.",
+  "footerText": "High School English Vocabulary Building • Interactive Learning",
+  "questions": [
+    {
+        id: 1,
+        clue: "h_________n",
+        answer: "hibernation",
+        sentenceBefore: "During the cold winter months, brown bears enter a period of ",
+        sentenceAfter: " to conserve energy when food is scarce.",
+        hint: "Meaning: Winter sleep to conserve energy (冬眠)."
+    },
+    {
+        id: 2,
+        clue: "p______r",
+        answer: "predator",
+        sentenceBefore: "Zebras must always remain alert to spot a sneaking ",
+        sentenceAfter: " like a lion in the tall grass.",
+        hint: "Meaning: An animal that naturally hunts other animals for food (捕食者)."
+    },
+    {
+        id: 3,
+        clue: "m_______y",
+        answer: "migratory",
+        sentenceBefore: "Many ",
+        sentenceAfter: " birds fly thousands of miles south every autumn to find warmer weather and abundant food.",
+        hint: "Meaning: Animals that travel regularly between regions by season (遷徙的)."
+    },
+    {
+        id: 4,
+        clue: "a__t",
+        answer: "adapt",
+        sentenceBefore: "Desert plants have evolved unique features that help them ",
+        sentenceAfter: " to intense heat and scarce rainfall.",
+        hint: "Meaning: To adjust behavior or traits to suit new conditions (適應)."
+    },
+    {
+        id: 5,
+        clue: "k____m",
+        answer: "kingdom",
+        sentenceBefore: "From tiny microscopic insects to massive blue whales, the animal ",
+        sentenceAfter: " contains millions of unique species.",
+        hint: "Meaning: One of the main high-level groups of living things (界；王國)."
+    },
+    {
+        id: 6,
+        clue: "s____t",
+        answer: "secret",
+        sentenceBefore: "Scientists are studying how dolphins sleep with half a brain to uncover the ",
+        sentenceAfter: " behind their unique survival habit.",
+        hint: "Meaning: Information or a method hidden or not fully understood (秘密)."
+    },
+    {
+        id: 7,
+        clue: "p______n",
+        answer: "position",
+        sentenceBefore: "Giraffes sleep in a curled ",
+        sentenceAfter: " with their head resting on their hip, making it hard to stand up quickly.",
+        hint: "Meaning: Physical posture or arrangement (姿勢)."
+    },
+    {
+        id: 8,
+        clue: "v_____y",
+        answer: "variety",
+        sentenceBefore: "The forest is home to a rich ",
+        sentenceAfter: " of plant and animal species, making it a hotspot for biodiversity.",
+        hint: "Meaning: A diverse collection of different items or traits (多樣性)."
+    }
+  ]
+}
