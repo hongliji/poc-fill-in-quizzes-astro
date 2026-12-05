@@ -37,7 +37,7 @@ const quizzes = Object.values(modules)
     {
       quizzes.map((quiz, index) => (
         <a
-          href={`/quizzes/${quiz.slug}/`}
+          href={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/quizzes/${quiz.slug}/`}
           class="group block bg-white rounded-2xl p-6 shadow-sm border border-slate-200 hover:border-indigo-400 hover:shadow-md transition"
         >
           <div class="flex items-center justify-between gap-2 mb-3">
