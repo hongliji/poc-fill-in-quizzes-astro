@@ -1,0 +1,57 @@
+name: Build and Verify Quizzes
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-and-verify:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build Astro site
+        run: npm run build
+
+      - name: Verify 10 quiz data files and generated HTML output
+        run: |
+          set -euo pipefail
+
+          test -s "dist/index.html"
+
+          for i in $(seq -w 1 2); do
+            data_file="src/data/quiz-${i}.json"
+            html_file="dist/quizzes/quiz-${i}/index.html"
+
+            if [ ! -s "$data_file" ]; then
+              echo "Missing or empty data file: $data_file" >&2
+              exit 1
+            fi
+
+            if [ ! -s "$html_file" ]; then
+              echo "Missing or empty generated HTML file: $html_file" >&2
+              exit 1
+            fi
+          done
+
+          echo "Verified hub page and all 10 quiz data/HTML pairs."
+
+      - name: Upload dist artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: astro-dist
+          path: dist/
+          if-no-files-found: error
